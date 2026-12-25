@@ -1,0 +1,40 @@
+plugins {
+    id "com.android.application"
+    id "com.google.gms.google-services"
+}
+
+android {
+    namespace "Hollywoodimaging.studio"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "Hollywoodimaging.studio"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        buildConfigField "String", "GI_GHOST_INNOVATIONS_REPO",
+                "\"https://github.com/KNOCKSSTUDiOS/gi-Ghost-Innovations\""
+    }
+
+    flavorDimensions "env"
+
+    productFlavors {
+        dev {
+            dimension "env"
+            buildConfigField "String", "GI_GHOST_INNOVATIONS_REPO",
+                    "\"https://github.com/KNOCKSSTUDiOS/gi-Ghost-Innovations-dev\""
+        }
+        prod {
+            dimension "env"
+            buildConfigField "String", "GI_GHOST_INNOVATIONS_REPO",
+                    "\"https://github.com/KNOCKSSTUDiOS/gi-Ghost-Innovations\""
+        }
+    }
+}
+
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:33.1.2")
+    implementation "com.google.firebase:firebase-analytics"
+}
